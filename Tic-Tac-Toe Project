@@ -1,0 +1,104 @@
+//Name: Armelle Bandeke
+//Date: 02/25/2025
+//Section: Section 012
+//Explaination of Program Assignment: Create a tic-tac-toe game (2 player) that keeps score of the wins and losses and \
+saves the game.
+#include <iostream>
+using namespace std;
+const int SIZE = 3; // Tic-Tac-Toe grid size
+
+// Function to display the board
+void displayBoard(char board[SIZE][SIZE]) {
+    for (int i = 0; i < SIZE; i++) {
+        for (int j = 0; j < SIZE; j++) {
+            cout << board[i][j];
+            if (j < SIZE - 1) cout << " ";// Add a space for tic-tac-toe grid rows
+        }
+        cout << endl;
+        if (i < SIZE - 1) cout << " " << endl;// Add a line between rows
+    }
+}
+  bool checkWin(char board[SIZE][SIZE], char player) {
+      for (int i = 0; i < SIZE; i++) {
+          if ((board[0][i] == player && board[1][i] == player && board[2][i] == player) || (board[i][0] == player && bo\
+ard[i][1] == player && board[i][2] == player)) {
+              return true;
+          }
+      }
+
+    // Check if player won diagonally
+      if ((board[0][0] == player && board[1][1] == player && board[2][2] == player) ||
+          (board[0][2] == player && board[1][1] == player && board[2][0] == player)) {
+          return true;
+      }
+      return false;
+      }
+
+    //Checks for a draw(board has been filled)
+    bool gameDraw(char board[SIZE][SIZE]) {
+        for (int i = 0; i < SIZE; i++) {
+            for (int j = 0; j < SIZE; j++) {
+                if (board[i][j] == '_') return false;
+            }
+        }
+        return true;
+    }
+
+int main() {
+  int choice1 = 0;
+  string choice2;
+  cout << "Welcome to Tic-Tac-Toe\nWhat would you like to do?"<< endl;
+  cout << "1. Play New Game" << endl;
+  cout << "2. Quit" << endl;
+  cin >> choice1;
+  while (choice1 == 1){
+      do {
+        cout << "What symbol would you like to be? (X or O)" << endl;
+        cin >> choice2;
+      } while (choice2 != "X" && choice2 != "O");
+        do {
+          //Making the board rows and columns
+          char board[SIZE][SIZE] = { {'_', '_', '_'}, {'_', '_', '_'}, {'_', '_', '_'} };//making the displayed board(3\
+x3)
+          char playerInput = choice2[0];
+          bool gameOver = false;
+          while (! gameOver) {
+            displayBoard(board);
+            int row, col;
+            // User/Player inputs a number from 0-2(row) and 0-2(column)
+              while (true) {
+                  cout << "Player " << playerInput << ", enter row and column (0-2): ";
+                  cin >> row >> col;
+
+                  if (row >= 0 && row < SIZE && col >= 0 && col < SIZE && board[row][col] == '_') {
+                      board[row][col] = playerInput;
+                      break;
+                  } else {
+                      cout << "Invalid move. Try again." << endl;
+                      displayBoard(board);
+                  }
+              }
+            // Check if there's a winner
+            if (checkWin(board, playerInput)) {
+              cout << "Player " << playerInput << " wins!" << endl;
+              gameOver = true;
+            } else if (gameDraw(board)) {
+              cout << "It's a draw!" << endl;
+              gameOver = true;
+            } else {
+              // Switch to the other player
+              playerInput = (playerInput == 'X') ? 'O' : 'X';
+            }
+          }
+          // Ask to play again or quit
+          cout << "Thanks for playing Tic-Tac-Toe!" << endl;
+          cout << "What do you want to do?" << endl;
+          cout << "1. Play Again" << endl;
+          cout << "2. Quit" << endl;
+          cin >> choice1;
+        } while (choice1 == 1);
+
+        //cout << "Thanks for playing Tic-Tac-Toe!" << endl;
+        return 0;
+  }
+}
